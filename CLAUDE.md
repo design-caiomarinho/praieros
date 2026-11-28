@@ -37,8 +37,8 @@ Uma praia pode ter 1 ou mais pontos. A posição no mapa é aproximada (informar
 - **D1** Em listas e busca, a praia mostra o **pior status** dos pontos (sem o texto "N de M pontos impróprios", removido por decisão de Caio; ver `docs/decisions.md`, sessão 18). No mapa, cada ponto mantém o seu badge.
 - **D2** O resumo (próprias / impróprias / sem resultado) conta **pontos**, e o rótulo deve dizer isso.
 - **D3** Praia desatualizada por mais de **N boletins** consecutivos sem aparecer vira "Sem resultado". `N = 3`, constante configurável (`STALE_BULLETINS_LIMIT`). Valor a confirmar.
-- **D4** Falha ou mudança de formato na leitura do PDF: manter o último boletim válido, registrar o erro e exibir aviso discreto. Não bloquear o site.
-- **D5** Demora do site oficial em publicar: não marcar nada como desatualizado sem boletim novo.
+- **D4** Falha ou mudança de formato na leitura do PDF: manter o último boletim válido, registrar o erro e avisar. Não bloquear o site. Enquanto a leitura de Salvador falhar, toda praia com resultado aparece como desatualizada (faixa no mapa e chip "Desatualizado"; ver `docs/decisions.md`, sessão 44).
+- **D5** Demora do site oficial em publicar: não marcar nada como desatualizado sem boletim novo. A falha na leitura (D4) é a exceção.
 - **D6 (opcional, Could Have)** Ao abrir link antigo: faixa "Você abriu um link do boletim de dd/mm. Este é o mais recente."
 
 ### Estados da ficha
@@ -51,6 +51,7 @@ Uma praia pode ter 1 ou mais pontos. A posição no mapa é aproximada (informar
 | Nunca apareceu em boletim                 | Sem resultado                     | Nenhuma                                              | Do boletim atual ("Esta praia não consta no boletim nº X.")                          |
 | Antigo demais (> N boletins sem aparecer) | Sem resultado                     | Nenhuma                                              | Do boletim atual + "A última análise foi em dd/mm/aaaa, antiga demais para mostrar." |
 | Fora do boletim atual, já teve resultado  | Último status (Própria/Imprópria) | "Boletim desatualizado. A situação pode ter mudado." | Do último boletim em que apareceu                                                    |
+| Leitura do boletim falhando, praia com resultado (D4) | Desatualizado | "Não foi possível atualizar. A situação pode ter mudado." (fixa no mapa) | Do último boletim em que apareceu |
 
 Implementar R1–R4 e D1–D3 como **funções puras** (sem I/O), com testes unitários cobrindo cada linha da tabela acima.
 
@@ -146,3 +147,4 @@ Sessão 38: tokens renomeados (sem `s-`, `translucent`, `neutral`, escala `space
 Sessão 39: SEO, favicon e miniatura: meta tags num lugar só (`src/lib/seo/`, `base-layout`), `og.jpg` do Figma, ícones do símbolo do logo (`icons:build`), páginas de praia `noindex`, `robots.txt`, `sitemap.xml`, JSON-LD, `SITE_URL`/`BASE_PATH`. Ver `docs/decisions.md`, sessão 39.
 Sessão 41: preparação do Cloudflare Pages (`public/_headers` com CSP testada, guia em `docs/maintenance.md`); migração só quando houver conta, em `pages.dev`. Ver `docs/decisions.md`, sessão 41.
 Sessão 43: página 404 (Figma 283:2863, `404.astro`, asset `src/assets/404.svg`, `not_found_handling` no `wrangler.jsonc`). Ver `docs/decisions.md`, sessão 43.
+Sessão 44: falha na leitura (D4): `data/ingest-status.json` (só muda ao falhar ou voltar), `ingest-status.ts` e `read-failure.ts`; durante a falha, faixa no mapa e chips "Desatualizado" (Figma 220:7824). Falta ver o workflow numa execução real. Ver `docs/decisions.md`, sessão 44.

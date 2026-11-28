@@ -89,7 +89,7 @@ Mapa dos status: `positive` = Própria, `negative` = Imprópria, `neutral` = Sem
 | `body/small`     | Switzer | regular  | 14 px   | 1.5             | -1 %                | `--typo-body-small-*`     | 43   |
 | `label/medium`   | Switzer | semibold | 14 px   | 1               | 0 %                 | `--typo-label-medium-*`   | 26   |
 | `label/small`    | Switzer | semibold | 12 px   | 1               | 0 %                 | `--typo-label-small-*`    | 4    |
-| `caption/small`  | Switzer | medium   | 12 px   | 1.5             | 0 %                 | `--typo-caption-small-*`  | 20   |
+| `caption/small`  | Switzer | medium   | 12 px   | 1.5             | 0 %                 | `--typo-caption-small-*`  | 22   |
 
 Cada estilo tem cinco variáveis: `family`, `weight`, `size`, `line` e `spacing`. A altura de linha é multiplicador (1,1 = 110 %). No Figma, altura de linha e espaço entre letras em % são digitados à mão nos estilos de texto (variáveis não aceitam %).
 
@@ -131,7 +131,7 @@ Escala única (4, 8, 12, 16, 24, 32, 40, 48 px) repetida em quatro papéis. O pa
 | Passo | Valor | Usos inset | Usos gap | Usos stack | Usos inline |
 | ----- | ----- | ---------- | -------- | ---------- | ----------- |
 | `2xs` | 4 px  | 7          | 0        | 8          | 1           |
-| `xs`  | 8 px  | 16         | 16       | 19         | 0           |
+| `xs`  | 8 px  | 17         | 16       | 19         | 0           |
 | `sm`  | 12 px | 22         | 0        | 3          | 0           |
 | `md`  | 16 px | 40         | 12       | 12         | 0           |
 | `lg`  | 24 px | 33         | 3        | 4          | 0           |
@@ -154,7 +154,7 @@ Variável: `--space-<papel>-<passo>` (ex.: `--space-inset-md`).
 | `size.panel-width`          | `--size-panel-width`          | 477 px | só do código     | 16   |
 | `size.share-preview-height` | `--size-share-preview-height` | 300 px | só do código     | 1    |
 | `radius.full`               | `--radius-full`               | 999 px | `radius.999`     | 12   |
-| `border-width.default`      | `--border-width-default`      | 1 px   | `border-width.1` | 71   |
+| `border-width.default`      | `--border-width-default`      | 1 px   | `border-width.1` | 72   |
 | `border-width.accent`       | `--border-width-accent`       | 4 px   | `border-width.4` | 7    |
 
 `size.icon.*` é o lado do ícone; `size.control.*` é a altura de botões e campos (small 40, medium 48). `size.panel-width` e `size.share-preview-height` são só do código (não existem no Figma).

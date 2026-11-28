@@ -31,7 +31,7 @@ import {
 } from '../lib/site/panel-props.ts';
 
 // Pontos com verified: false só aparecem em desenvolvimento; em produção, nenhum.
-const { bulletins, site } = await loadSite();
+const { bulletins, site, readFailure } = await loadSite();
 
 const markers = toMarkers(site.beaches);
 const origin = Astro.site!.origin;
@@ -92,10 +92,18 @@ const siteHome = new URL(import.meta.env.BASE_URL, Astro.site).href;
     <AppHeader searchId="search" />
     <div class="stage" id="stage">
       <BeachMap markers={markers} />
+      <!-- D4: com a leitura falhando, a faixa de desatualizado fica no mapa mesmo sem praia
+           aberta (data-banner="*" vale quando a praia aberta não tem faixa própria). -->
+      {readFailure && (
+        <div class="map-banner" data-banner="*">
+          <OutdatedBanner cause="read-failure" />
+        </div>
+      )}
       <!-- Faixa de aviso da praia aberta (desktop): no topo do mapa, não no painel. -->
       {panels.map(
         ({ slug, data }) =>
-          data.notice && (
+          data.notice &&
+          !(readFailure && data.notice === 'outdated') && (
             <div class="map-banner" data-banner={slug} hidden>
               {data.notice === 'outdated' ? (
                 <OutdatedBanner />
@@ -238,7 +246,10 @@ const siteHome = new URL(import.meta.env.BASE_URL, Astro.site).href;
     const banners = [
       ...document.querySelectorAll<HTMLElement>('[data-banner]'),
     ];
-    const next = banners.find((el) => el.getAttribute('data-banner') === slug);
+    // Sem faixa própria, vale a do site (D4), quando existe.
+    const next =
+      banners.find((el) => el.getAttribute('data-banner') === slug) ??
+      banners.find((el) => el.getAttribute('data-banner') === '*');
     banners.forEach((el) => {
       // A saída em andamento segue (syncBanner(null) é chamado várias vezes): só cancela o
       // fechamento pendente quando a faixa volta ou é trocada.
@@ -1011,6 +1022,17 @@ const siteHome = new URL(import.meta.env.BASE_URL, Astro.site).href;
   @media (prefers-reduced-motion: reduce) {
     .map-banner > :global(*) {
       animation: none;
+    }
+  }
+  /* Mobile: o crédito do mapa fica no topo e é obrigatório; com uma faixa de aviso, ele desce
+     pela altura dela (respiro + uma linha + borda) para não ficar coberto. */
+  @media (max-width: 1023.98px) {
+    .stage:has(.map-banner:not([hidden]))
+      :global(.maplibregl-ctrl-bottom-left) {
+      top: calc(
+        2 * var(--space-inset-xs) + var(--typo-caption-small-size) *
+          var(--typo-caption-small-line) + var(--border-width-default)
+      );
     }
   }
   /* Desktop: painel lateral à direita, com a largura do BeachPanel. */

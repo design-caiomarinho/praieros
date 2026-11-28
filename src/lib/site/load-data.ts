@@ -4,6 +4,7 @@ import { migrateCatalog } from '../catalog/review.ts';
 import type { ReferenceFile } from '../catalog/reference.ts';
 import type { Catalog } from '../catalog/types.ts';
 import type { StoredBulletin } from '../inema/bulletin.ts';
+import { NO_FAILURES, type IngestStatus } from '../inema/ingest-status.ts';
 import {
   buildSiteModel,
   type BuildOptions,
@@ -60,7 +61,18 @@ export async function loadSalvadorInputs(dataDir = DATA) {
     'neighborhood-names.json',
     {},
   );
+  // D4: registro de falha na leitura. Sem arquivo (ou ilegível), não há aviso.
+  let ingestStatus: IngestStatus = NO_FAILURES;
+  try {
+    const stored = JSON.parse(
+      await readFile(`${dataDir}ingest-status.json`, 'utf8'),
+    );
+    if (stored?.failing) ingestStatus = stored;
+  } catch {
+    // segue sem aviso
+  }
   return {
+    ingestStatus,
     bulletins,
     catalog,
     references: references.beaches,

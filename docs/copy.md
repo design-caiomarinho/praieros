@@ -152,3 +152,12 @@ Sessão 11: "Posição aproximada" e "Posição muito aproximada" (linhas acima)
 | Texto            | O endereço pode estar errado ou a página mudou de lugar. Volte ao mapa para ver o resultado das praias de Salvador. | Figma  |
 | Botão            | Voltar ao mapa                                                                                                      | Figma  |
 | "404" grande     | Decorativo (asset SVG, `aria-hidden`); o texto acima já diz o que houve                                             | Figma  |
+
+## Falha na leitura do boletim (D4)
+
+A faixa tem texto próprio, que explica o que houve; o chip é o do estado desatualizado.
+
+| Elemento                                      | Texto                                                   | Origem                                    |
+| --------------------------------------------- | ------------------------------------------------------- | ----------------------------------------- |
+| Faixa no topo do mapa, enquanto a falha durar | Não foi possível atualizar. A situação pode ter mudado. | Escolha de Caio; visual do Figma 220:7824 |
+| Chip do ponto, na ficha                       | Desatualizado                                           | Figma 220:7824                            |

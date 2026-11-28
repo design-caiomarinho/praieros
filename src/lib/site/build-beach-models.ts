@@ -55,6 +55,8 @@ export interface BeachModel {
   /** Boletim da data exibida: o atual, ou a última aparição se `banner` for `outdated`. */
   referenceBulletin: BulletinRef | null;
   banner: BannerKind;
+  /** D4: desatualizada porque a leitura do boletim está falhando (ver `read-failure.ts`). */
+  readFailed?: boolean;
   /** `too-old`: data da última análise (AAAA-MM-DD). Nunca o status antigo. */
   lastAnalysisDate: string | null;
   /** `never` ou `reference`: a praia não consta no boletim atual. */

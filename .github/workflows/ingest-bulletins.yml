@@ -29,7 +29,7 @@ jobs:
         continue-on-error: true
         run: npm run bulletins:ingest
 
-      - name: Commit dos arquivos novos
+      - name: Commit dos arquivos novos e do status
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -42,7 +42,16 @@ jobs:
             git add -- "$f"
             git commit -m "data: boletim nº ${number}/${year} ${region}" -- "$f"
           done
-          if [ -n "$files" ]; then
+          # Registro da falha (D4): muda só quando a leitura começa a falhar ou volta.
+          status=data/ingest-status.json
+          if [ -f "$status" ]; then
+            git add -N "$status"
+            if ! git diff --quiet -- "$status"; then
+              git add -- "$status"
+              git commit -m "data: status da leitura do boletim" -- "$status"
+            fi
+          fi
+          if [ -n "$(git log origin/main..HEAD --oneline)" ]; then
             git push origin HEAD:main
             # O Cloudflare constrói a cada push na main (docs/maintenance.md); nada a chamar aqui.
           fi
