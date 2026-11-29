@@ -5,7 +5,7 @@
 - **Antes de cada sessão de desenvolvimento:** rodar `git pull`. O workflow de ingestão faz commits direto na main, então o repositório local pode estar atrás do GitHub.
 - **Quando um boletim novo sair (a cada semana, em geral na sexta):** conferir em data/bulletins/ no GitHub se os arquivos novos apareceram. Se não aparecerem, olhar a aba Actions.
 - **Se o workflow falhar:** o GitHub avisa por e-mail. Conferir se as notificações de Actions estão ligadas na conta do GitHub. Abrir a execução, copiar a anotação de erro e investigar. A regra D4 vale: nada foi gravado com dado duvidoso.
-- **Aviso no site (D4):** quando a leitura de Salvador começa a falhar, o workflow grava `data/ingest-status.json` e o site mostra os chips "Desatualizado" nas praias com resultado e, ao abrir uma delas, a faixa "Falha ao ler o boletim do Inema. A situação pode ter mudado.". O aviso some sozinho na primeira leitura que der certo. Não editar o arquivo à mão, a não ser para tirar um aviso comprovadamente errado.
+- **Aviso no site (D4):** quando a leitura de Salvador começa a falhar, o workflow grava `data/ingest-status.json` e o site mostra, ao abrir uma praia com resultado, a faixa "Falha ao ler o boletim do Inema. A situação pode ter mudado.". O aviso some sozinho na primeira leitura que der certo. Não editar o arquivo à mão, a não ser para tirar um aviso comprovadamente errado.
 - **Pendente de manutenção:** atualizar actions/checkout@v4 e actions/setup-node@v4 (aviso de Node 20 deprecated). Verificar a versão mais recente que roda em Node 24 e atualizar o workflow ingest-bulletins.
 
 ## Hospedagem no Cloudflare Pages

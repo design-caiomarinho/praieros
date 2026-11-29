@@ -57,37 +57,30 @@ describe('applyReadFailure', () => {
     expect(applyReadFailure(model, false)).toBe(model);
   });
 
-  it('praia com resultado passa a desatualizada, sem apagar o último resultado', () => {
+  it('praia com resultado só é marcada: status e estado não mudam', () => {
     const [result] = applyReadFailure(site([current]), true).beaches;
-    expect(result.kind).toBe('stale');
-    expect(result.banner).toBe('outdated');
-    expect(result.points.map((p) => [p.status, p.stale])).toEqual([
-      ['unsuitable', true],
-      ['suitable', true],
-    ]);
-    expect(result.referenceBulletin).toEqual(bulletin);
+    expect(result).toEqual({ ...current, readFailed: true });
   });
 
-  it('sem resultado continua sem resultado (R4)', () => {
+  it('sem resultado continua sem marca (R4)', () => {
     const never = beach('never', [point('A', 'no-result')]);
     const [result] = applyReadFailure(site([never]), true).beaches;
     expect(result).toBe(never);
   });
 
-  it('na ficha, o chip de cada ponto vira "Desatualizado"', () => {
-    const [result] = applyReadFailure(site([current]), true).beaches;
+  it('na ficha, os chips mantêm o último resultado e a faixa aparece', () => {
+    const model = { ...current, banner: 'none' as const };
+    const [result] = applyReadFailure(site([model]), true).beaches;
     const panel = toPanelData(result, bulletin, new Map());
     expect(panel?.points.map((p) => p.status)).toEqual([
-      'outdated',
-      'outdated',
+      'unsuitable',
+      'suitable',
     ]);
     expect(panel?.notice).toBe('outdated');
   });
 
-  it('no mapa, o marcador vira "desatualizado" e o rótulo acessível mantém o último resultado', () => {
-    const markers = toMarkers(applyReadFailure(site([current]), true).beaches);
-    expect(markers[0].status).toBe('outdated');
-    expect(markers[0].baseStatus).toBe('unsuitable');
-    expect(markers[0].ariaLabel).toContain('último resultado: Imprópria');
+  it('no mapa, os marcadores são os mesmos de quando não há falha', () => {
+    const failing = applyReadFailure(site([current]), true).beaches;
+    expect(toMarkers(failing)).toEqual(toMarkers([current]));
   });
 });

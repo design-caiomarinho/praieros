@@ -155,9 +155,8 @@ Sessão 11: "Posição aproximada" e "Posição muito aproximada" (linhas acima)
 
 ## Falha na leitura do boletim (D4)
 
-A faixa diz a causa; o chip é o do estado desatualizado.
+A faixa diz a causa e é o único aviso: chips e marcadores continuam os da última leitura válida.
 
 | Elemento                                      | Texto                                                        | Origem                                    |
 | --------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------- |
 | Faixa da praia aberta, enquanto a falha durar | Falha ao ler o boletim do Inema. A situação pode ter mudado. | Escolha de Caio; visual do Figma 220:7824 |
-| Chip do ponto, na ficha                       | Desatualizado                                                | Figma 220:7824                            |

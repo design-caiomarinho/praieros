@@ -91,19 +91,16 @@ export function toPanelData(
     id: `${beach.slug}:${p.code}`,
     name: `Ponto ${i + 1}`,
     location: p.location ?? undefined,
-    // D4: na falha de leitura o chip vira "Desatualizado" (Figma 220:7824). Praia fora do boletim
-    // (R3) continua mostrando o último status, com a faixa.
-    status:
-      beach.readFailed && p.status !== 'no-result'
-        ? ('outdated' as const)
-        : p.status,
+    status: p.status,
     accuracy: p.accuracy,
   }));
   return {
     ...base,
     points,
-    notice: beach.banner === 'outdated' ? 'outdated' : undefined,
-    rainNotice: shouldShowRainNotice(beach.points.map((p) => p.status)),
+    // A faixa vale para praia fora do boletim (R3) e para falha na leitura (D4).
+    notice:
+      beach.banner === 'outdated' || beach.readFailed ? 'outdated' : undefined,
+    rainNotice: shouldShowRainNotice(points.map((p) => p.status)),
   };
 }
 
