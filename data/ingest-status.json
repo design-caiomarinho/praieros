@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "failing": {
+    "SALVADOR": {
+      "since": "2026-11-28",
+      "reason": "Link \"SALVADOR\" não encontrado na página."
+    },
+    "BAÍA DE TODOS-OS-SANTOS": {
+      "since": "2026-11-28",
+      "reason": "Link \"BAÍA DE TODOS-OS-SANTOS\" não encontrado na página."
+    }
+  }
+}
