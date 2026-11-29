@@ -1,6 +1,6 @@
 ---
-// Faixa de topo de desatualizado (Figma, nó 132:8746). Textos em docs/copy.md; o da falha na
-// leitura (D4) é mais curto que a explicação completa para caber em uma linha no celular.
+// Faixa de topo de desatualizado (Figma, nó 132:8746). O texto diz a causa e precisa ser curto
+// para caber em uma linha no celular. Textos em docs/copy.md.
 interface Props {
   /** Causa: praia fora do boletim atual (R3, padrão) ou falha na leitura do boletim (D4). */
   cause?: 'not-in-bulletin' | 'read-failure';
@@ -9,8 +9,9 @@ interface Props {
 const { cause = 'not-in-bulletin' } = Astro.props;
 
 const messages = {
-  'not-in-bulletin': 'Boletim desatualizado. A situação pode ter mudado.',
-  'read-failure': 'Não foi possível atualizar. A situação pode ter mudado.',
+  'not-in-bulletin': 'Fora do último boletim. A situação pode ter mudado.',
+  'read-failure':
+    'Falha ao ler o boletim do Inema. A situação pode ter mudado.',
 };
 ---
 

@@ -92,21 +92,15 @@ const siteHome = new URL(import.meta.env.BASE_URL, Astro.site).href;
     <AppHeader searchId="search" />
     <div class="stage" id="stage">
       <BeachMap markers={markers} />
-      <!-- D4: com a leitura falhando, a faixa de desatualizado fica no mapa mesmo sem praia
-           aberta (data-banner="*" vale quando a praia aberta não tem faixa própria). -->
-      {readFailure && (
-        <div class="map-banner" data-banner="*">
-          <OutdatedBanner cause="read-failure" />
-        </div>
-      )}
       <!-- Faixa de aviso da praia aberta (desktop): no topo do mapa, não no painel. -->
       {panels.map(
         ({ slug, data }) =>
-          data.notice &&
-          !(readFailure && data.notice === 'outdated') && (
+          data.notice && (
             <div class="map-banner" data-banner={slug} hidden>
               {data.notice === 'outdated' ? (
-                <OutdatedBanner />
+                <OutdatedBanner
+                  cause={readFailure ? 'read-failure' : 'not-in-bulletin'}
+                />
               ) : (
                 <NoResultBanner />
               )}
@@ -240,16 +234,27 @@ const siteHome = new URL(import.meta.env.BASE_URL, Astro.site).href;
         n('--motion-duration-panel')
     );
   }
+  // Altura da faixa visível: no mobile o crédito do mapa desce por ela, mesmo com duas linhas.
+  const bannerHeight = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      const height = (target as HTMLElement).offsetHeight;
+      if (height === 0) continue; // faixa escondida
+      document
+        .getElementById('stage')
+        ?.style.setProperty('--map-banner-height', `${height}px`);
+    }
+  });
+  document
+    .querySelectorAll('[data-banner]')
+    .forEach((el) => bannerHeight.observe(el));
+
   /** Mostra a faixa da praia aberta. Ela desce de trás do cabeçalho (como o nome do pin) e, ao
    *  fechar sem outra faixa no lugar, sobe de volta; com outra faixa, a troca é direta. */
   function syncBanner(slug: string | null) {
     const banners = [
       ...document.querySelectorAll<HTMLElement>('[data-banner]'),
     ];
-    // Sem faixa própria, vale a do site (D4), quando existe.
-    const next =
-      banners.find((el) => el.getAttribute('data-banner') === slug) ??
-      banners.find((el) => el.getAttribute('data-banner') === '*');
+    const next = banners.find((el) => el.getAttribute('data-banner') === slug);
     banners.forEach((el) => {
       // A saída em andamento segue (syncBanner(null) é chamado várias vezes): só cancela o
       // fechamento pendente quando a faixa volta ou é trocada.
@@ -1025,14 +1030,11 @@ const siteHome = new URL(import.meta.env.BASE_URL, Astro.site).href;
     }
   }
   /* Mobile: o crédito do mapa fica no topo e é obrigatório; com uma faixa de aviso, ele desce
-     pela altura dela (respiro + uma linha + borda) para não ficar coberto. */
+     pela altura medida dela (ver o script), com uma ou mais linhas, para não ficar coberto. */
   @media (max-width: 1023.98px) {
     .stage:has(.map-banner:not([hidden]))
       :global(.maplibregl-ctrl-bottom-left) {
-      top: calc(
-        2 * var(--space-inset-xs) + var(--typo-caption-small-size) *
-          var(--typo-caption-small-line) + var(--border-width-default)
-      );
+      top: var(--map-banner-height, 0);
     }
   }
   /* Desktop: painel lateral à direita, com a largura do BeachPanel. */

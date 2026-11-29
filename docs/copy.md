@@ -2,10 +2,10 @@
 
 ## Faixas de topo
 
-| Componente     | Texto                                              | Origem                                                                                                   |
-| -------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| OutdatedBanner | Boletim desatualizado. A situação pode ter mudado. | Figma, nó `132:8746`                                                                                     |
-| NoResultBanner | Sem resultado. A praia não consta no boletim.      | Figma, nó `125:3786`, texto atualizado pelo nó `125:3674` (2026-11-12); vale também para "antiga demais" |
+| Componente                             | Texto                                               | Origem                                                                                                   |
+| -------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| OutdatedBanner (praia fora do boletim) | Fora do último boletim. A situação pode ter mudado. | Escolha de Caio (sessão 44); visual do nó `132:8746`                                                     |
+| NoResultBanner                         | Sem resultado. A praia não consta no boletim.       | Figma, nó `125:3786`, texto atualizado pelo nó `125:3674` (2026-11-12); vale também para "antiga demais" |
 
 ## Cabeçalho e ficha (sessão 5)
 
@@ -155,9 +155,9 @@ Sessão 11: "Posição aproximada" e "Posição muito aproximada" (linhas acima)
 
 ## Falha na leitura do boletim (D4)
 
-A faixa tem texto próprio, que explica o que houve; o chip é o do estado desatualizado.
+A faixa diz a causa; o chip é o do estado desatualizado.
 
-| Elemento                                      | Texto                                                   | Origem                                    |
-| --------------------------------------------- | ------------------------------------------------------- | ----------------------------------------- |
-| Faixa no topo do mapa, enquanto a falha durar | Não foi possível atualizar. A situação pode ter mudado. | Escolha de Caio; visual do Figma 220:7824 |
-| Chip do ponto, na ficha                       | Desatualizado                                           | Figma 220:7824                            |
+| Elemento                                      | Texto                                                        | Origem                                    |
+| --------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------- |
+| Faixa da praia aberta, enquanto a falha durar | Falha ao ler o boletim do Inema. A situação pode ter mudado. | Escolha de Caio; visual do Figma 220:7824 |
+| Chip do ponto, na ficha                       | Desatualizado                                                | Figma 220:7824                            |
