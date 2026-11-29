@@ -157,6 +157,6 @@ Sessão 11: "Posição aproximada" e "Posição muito aproximada" (linhas acima)
 
 A faixa diz a causa e é o único aviso: chips e marcadores continuam os da última leitura válida.
 
-| Elemento                                      | Texto                                                        | Origem                                    |
-| --------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------- |
-| Faixa da praia aberta, enquanto a falha durar | Falha ao ler o boletim do Inema. A situação pode ter mudado. | Escolha de Caio; visual do Figma 220:7824 |
+| Elemento                                      | Texto                                                  | Origem                                    |
+| --------------------------------------------- | ------------------------------------------------------ | ----------------------------------------- |
+| Faixa da praia aberta, enquanto a falha durar | Dados desatualizados: falha ao ler o boletim do Inema. | Escolha de Caio; visual do Figma 220:7824 |

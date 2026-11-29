@@ -51,7 +51,7 @@ Uma praia pode ter 1 ou mais pontos. A posição no mapa é aproximada (informar
 | Nunca apareceu em boletim                 | Sem resultado                     | Nenhuma                                              | Do boletim atual ("Esta praia não consta no boletim nº X.")                          |
 | Antigo demais (> N boletins sem aparecer) | Sem resultado                     | Nenhuma                                              | Do boletim atual + "A última análise foi em dd/mm/aaaa, antiga demais para mostrar." |
 | Fora do boletim atual, já teve resultado  | Último status (Própria/Imprópria) | "Fora do último boletim. A situação pode ter mudado."      | Do último boletim em que apareceu                                                    |
-| Leitura do boletim falhando, praia com resultado (D4) | Último status (Própria/Imprópria) | "Falha ao ler o boletim do Inema. A situação pode ter mudado." | Do último boletim em que apareceu |
+| Leitura do boletim falhando, praia com resultado (D4) | Último status (Própria/Imprópria) | "Dados desatualizados: falha ao ler o boletim do Inema." | Do último boletim em que apareceu |
 
 Implementar R1–R4 e D1–D3 como **funções puras** (sem I/O), com testes unitários cobrindo cada linha da tabela acima.
 
