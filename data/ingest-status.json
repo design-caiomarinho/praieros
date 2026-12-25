@@ -1,13 +1,4 @@
 {
   "schemaVersion": 1,
-  "failing": {
-    "SALVADOR": {
-      "since": "2026-12-24",
-      "reason": "Página do Inema indisponível: erro de rede: fetch failed"
-    },
-    "BAÍA DE TODOS-OS-SANTOS": {
-      "since": "2026-12-24",
-      "reason": "Página do Inema indisponível: erro de rede: fetch failed"
-    }
-  }
+  "failing": {}
 }
